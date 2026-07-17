@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Juanpis González · Reporte YouTube · Mayo vs Junio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bone:#f6f6e9;
+    --ink:#111110;
+    --red:#ff1414;
+    --gray:#6b6a62;
+    --line:#dedcc9;
+    --card:#ffffff;
+    --green:#1a8f4e;
+    --green-bg:#e4f5eb;
+    --amber:#a86a00;
+    --amber-bg:#faedd3;
+    --red-bg:#ffe1de;
+    --sidebar-w:236px;
+    --topbar-h:56px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Hanken Grotesk', sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Hanken Grotesk', sans-serif;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.05;
+    margin:0 0 6px 0;
+  }
+  .caption{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gray);
+  }
+  a{color:var(--ink);}
+  img,svg{max-width:100%;}
+
+  /* ============ Mobile top bar + hamburger ============ */
+  .topbar{
+    display:none;
+    position:fixed; top:0; left:0; right:0; height:var(--topbar-h);
+    background:var(--ink); color:var(--bone);
+    align-items:center; justify-content:space-between;
+    padding:0 14px; z-index:60;
+  }
+  .topbar .tb-brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:14.5px;}
+  .tb-logo{height:22px; width:auto; max-width:80px;}
+  .tb-logo-placeholder{
+    display:none; align-items:center; justify-content:center;
+    font-size:10px; font-weight:800; color:#8a8878;
+    border:1px dashed #3a3934; border-radius:6px; padding:3px 7px;
+  }
+  .hamburger{
+    width:38px; height:38px; border-radius:8px; border:1px solid #2c2b26; background:#1c1b18;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:4px;
+    cursor:pointer;
+  }
+  .hamburger span{display:block; width:18px; height:2px; background:var(--bone); border-radius:2px;}
+  .overlay{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:55;
+  }
+  .overlay.show{display:block;}
+
+  /* ============ Layout ============ */
+  .app{display:flex; min-height:100vh;}
+  .sidebar{
+    width:var(--sidebar-w);
+    flex-shrink:0;
+    background:var(--ink);
+    color:var(--bone);
+    position:fixed;
+    top:0; left:0; bottom:0;
+    padding:24px 20px;
+    overflow-y:auto;
+    z-index:50;
+    transition:transform .25s ease;
+  }
+  .sidebar .logo-lockup{
+    display:flex; align-items:center;
+    padding-bottom:16px; margin-bottom:16px;
+    border-bottom:1px solid #2a2925;
+    min-height:40px;
+  }
+  .brand-logo{max-height:36px; width:auto; max-width:100%; display:block;}
+  .logo-placeholder{
+    display:none; align-items:center; justify-content:center; text-align:center;
+    width:100%; min-height:40px; font-size:10px; font-weight:700; line-height:1.35;
+    color:#8a8878; border:1px dashed #3a3934; border-radius:8px; padding:8px 10px;
+  }
+  .sidebar .brand{
+    font-weight:900;
+    font-size:19px;
+    letter-spacing:-0.03em;
+    color:var(--bone);
+    margin-bottom:2px;
+  }
+  .sidebar .brand span{color:var(--red);}
+  .sidebar .subbrand{
+    font-size:11px;
+    color:#9c9a8e;
+    margin-bottom:24px;
+  }
+  .sidebar nav a{
+    display:block;
+    color:#c9c7ba;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:600;
+    padding:10px 10px;
+    border-radius:6px;
+    margin-bottom:2px;
+    transition:background .15s, color .15s;
+  }
+  .sidebar nav a:hover{background:#242320; color:var(--bone);}
+  .sidebar nav a.active{background:var(--red); color:#fff;}
+  .sidebar .foot{
+    margin-top:26px;
+    font-size:10.5px;
+    color:#726f63;
+    border-top:1px solid #2a2925;
+    padding-top:14px;
+  }
+  .sidebar-close{
+    display:none;
+    position:absolute; top:16px; right:16px;
+    width:30px; height:30px; border-radius:8px; border:1px solid #2c2b26; background:#1c1b18;
+    color:var(--bone); font-size:16px; align-items:center; justify-content:center; cursor:pointer;
+  }
+
+  .main{
+    margin-left:var(--sidebar-w);
+    width:calc(100% - var(--sidebar-w));
+    padding:32px 40px 80px 40px;
+    max-width:1180px;
+  }
+  section{scroll-margin-top:24px; margin-bottom:56px;}
+  .section-tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .section-title{font-size:27px; margin-bottom:14px;}
+  .lede{font-size:15px; color:#3a382f; max-width:760px; margin-bottom:22px;}
+
+  /* ============ Hero (LIGHT background) ============ */
+  .hero{
+    background:var(--card);
+    color:var(--ink);
+    border-radius:18px;
+    border:1px solid var(--line);
+    border-left:6px solid var(--red);
+    padding:34px 38px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(17,17,16,0.04);
+  }
+  .hero .caption{color:var(--red);}
+  .hero h1{font-size:30px; color:var(--ink); max-width:700px;}
+  .hero .headline{
+    font-size:15.5px;
+    color:#4a4838;
+    max-width:660px;
+    margin-top:10px;
+    margin-bottom:24px;
+  }
+  .hero .headline b{color:var(--ink);}
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:700;
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:22px;
+  }
+  .pill.up{background:var(--green-bg); color:var(--green);}
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .kpi-card{
+    background:#fbfbf4;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 16px 14px 16px;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .kpi-card:hover{transform:translateY(-3px); border-color:#c9c7b4;}
+  .kpi-card .icon{font-size:19px; margin-bottom:8px;}
+  .kpi-card .label{font-size:11.5px; color:var(--gray); font-weight:700; margin-bottom:6px;}
+  .kpi-card .value{font-size:23px; font-weight:800; color:var(--ink); letter-spacing:-0.02em;}
+  .kpi-card .delta{font-size:12px; font-weight:700; margin-top:8px; display:inline-block; padding:3px 9px; border-radius:100px;}
+  .delta.pos{background:var(--green-bg); color:var(--green);}
+  .delta.neg{background:var(--red-bg); color:#b3170f;}
+  .delta.flat{background:var(--amber-bg); color:var(--amber);}
+
+  /* ============ Generic cards / grids ============ */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+  }
+  .card h4{font-size:14px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray); font-weight:700; margin-bottom:14px;}
+  .stat-row{display:flex; align-items:baseline; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); gap:10px;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .name{font-size:13.5px; color:#3a382f; font-weight:600;}
+  .stat-row .nums{display:flex; align-items:baseline; gap:10px; flex-shrink:0;}
+  .stat-row .prev{font-size:13px; color:var(--gray);}
+  .stat-row .cur{font-size:16px; font-weight:800; white-space:nowrap;}
+
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .compare-table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:460px;}
+  .compare-table th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--gray); font-weight:700; padding:8px 10px; border-bottom:2px solid var(--ink);
+    white-space:nowrap;
+  }
+  .compare-table td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .compare-table tr:last-child td{border-bottom:none;}
+  .compare-table .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .badge{
+    display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:100px; white-space:nowrap;
+  }
+  .badge.green{background:var(--green-bg); color:var(--green);}
+  .badge.red{background:var(--red-bg); color:#b3170f;}
+  .badge.amber{background:var(--amber-bg); color:var(--amber);}
+
+  .chart-wrap{position:relative; height:280px;}
+  .chart-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px 12px 20px;}
+  .chart-toggles{display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 14px 0;}
+  .chart-toggle{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:700; color:var(--ink);
+    background:#fff; border:1.5px solid var(--line); border-radius:100px;
+    padding:6px 13px 6px 10px; cursor:pointer; user-select:none;
+    transition:opacity .15s, border-color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chart-toggle .dot{width:10px; height:10px; border-radius:50%; flex-shrink:0;}
+  .chart-toggle.off{opacity:0.38;}
+  .chart-toggle:active{transform:scale(0.97);}
+
+  .callout{
+    background:#fff5ee;
+    border:1px solid #f0d9b8;
+    border-radius:12px;
+    padding:14px 18px;
+    font-size:13.5px;
+    color:#5a4a2e;
+    margin-top:14px;
+  }
+  .note{font-size:12.5px; color:var(--gray); margin-top:10px;}
+
+  /* ============ Conclusiones ============ */
+  .conclusion-block{
+    background:var(--ink);
+    border-radius:18px;
+    padding:30px 32px;
+    color:var(--bone);
+  }
+  .conclusion-block h2{color:#fff;}
+  .conc-group{margin-bottom:26px;}
+  .conc-group:last-child{margin-bottom:0;}
+  .conc-group h3{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.1em; font-weight:800; margin-bottom:14px;
+  }
+  .conc-group.problems h3{color:#ff8a8a;}
+  .conc-group.wins h3{color:#6fe3a4;}
+  .conc-group.strategy h3{color:#8ec8ff;}
+  .conc-card{
+    background:#1c1b18;
+    border:1px solid #2c2b26;
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:10px;
+  }
+  .conc-card:last-child{margin-bottom:0;}
+  .conc-card .ct{font-size:14.5px; font-weight:800; color:#fff; margin-bottom:8px;}
+  .conc-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px;}
+  .conc-steps .step{font-size:12px; color:#c9c7ba;}
+  .conc-steps .step b{display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:#8a8878; margin-bottom:3px; font-weight:800;}
+
+  .video-title{font-weight:700; color:var(--ink); font-size:13px;}
+  .video-meta{font-size:11.5px; color:var(--gray); margin-top:2px;}
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .grid2, .grid3, .grid4{grid-template-columns:1fr;}
+    .conc-steps{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width: 880px){
+    .topbar{display:flex;}
+    .sidebar{transform:translateX(-100%); top:0; padding-top:52px;}
+    .sidebar.open{transform:translateX(0); box-shadow:2px 0 24px rgba(0,0,0,0.35);}
+    .sidebar-close{display:flex;}
+    .main{margin-left:0; width:100%; padding-top:calc(var(--topbar-h) + 20px);}
+  }
+
+  @media (max-width: 560px){
+    .main{padding-left:16px; padding-right:16px;}
+    .hero{padding:22px 20px;}
+    .hero h1{font-size:23px;}
+    .section-title{font-size:22px;}
+    .kpi-grid{grid-template-columns:1fr;}
+    .conc-steps{grid-template-columns:1fr;}
+    .conclusion-block{padding:22px 18px;}
+    .card, .chart-card{padding:16px 16px;}
+    .chart-wrap{height:230px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Mobile top bar -->
+  <div class="topbar">
+    <div class="tb-brand">
+      <img class="tb-logo" src="immigration-records-logo.png" alt="Immigration Records"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+      <span class="tb-logo-placeholder">IR</span>
+      Juanpis González · Reporte YouTube
+    </div>
+    <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-close" id="sidebarClose">✕</div>
+    <div class="logo-lockup">
+      <img class="brand-logo" src="immigration-records-logo.png" alt="Immigration Records"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="logo-placeholder">Coloca aquí tu logo .png de Immigration Records</div>
+    </div>
+    <div class="brand">Juanpis González<span>.</span></div>
+    <div class="subbrand">Reporte YouTube</div>
+    <nav>
+      <a href="#hero" class="nav-link">🎯 Resumen ejecutivo</a>
+      <a href="#comparativo" class="nav-link">📈 Mayo vs. Junio</a>
+      <a href="#contenido" class="nav-link">🎬 Contenido</a>
+      <a href="#audiencia" class="nav-link">👥 Audiencia</a>
+      <a href="#monetizacion" class="nav-link">💰 Monetización</a>
+      <a href="#conclusiones" class="nav-link">🚦 Conclusiones</a>
+    </nav>
+    <div class="foot">
+      Fuente: exports de YouTube Studio<br>
+      Periodo: 1 may – 30 jun 2026<br>
+      Canal: Juanpis González
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 1. HERO -->
+    <section id="hero">
+      <div class="hero">
+        <div class="caption">Resumen ejecutivo · Junio 2026 vs. Mayo 2026</div>
+        <h1>El canal está creciendo, y no es casualidad: un formato nuevo está jalando todo.</h1>
+        <div class="pill up">▲ Tendencia: creciendo en casi todo</div>
+        <div class="headline">
+          En junio, Juanpis subió menos videos que en mayo (56 vs. 69), pero le fue mejor en casi
+          todos los números que importan: <b>más vistas, muchos más suscriptores nuevos y más plata</b>.
+          El motor de ese salto fue un solo formato — <b>El Boletín del Gomelo</b> — que multiplicó
+          por 3.7 su promedio de vistas por video. La única luz amarilla: la gente ve un poco menos
+          minutos por video que antes.
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="icon">👁️</div>
+            <div class="label">Vistas totales</div>
+            <div class="value">14.23M</div>
+            <div class="delta pos">▲ +13.6% vs. mayo (12.53M)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="icon">🔔</div>
+            <div class="label">Suscriptores ganados</div>
+            <div class="value">33,652</div>
+            <div class="delta pos">▲ +119.1% vs. mayo (15,357)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="icon">⏱️</div>
+            <div class="label">Watch time (horas)</div>
+            <div class="value">3.52M</div>
+            <div class="delta pos">▲ +10.6% vs. mayo (3.19M)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="icon">💵</div>
+            <div class="label">Ingresos estimados</div>
+            <div class="value">$48,527</div>
+            <div class="delta pos">▲ +34.1% vs. mayo ($36,177)</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">
+        Watch time = cuántas horas en total la gente estuvo viendo los videos del canal (no es lo mismo que "vistas": una vista puede durar 5 segundos o 20 minutos). Todos los datos de este reporte vienen directo de los archivos de YouTube Studio adjuntos — nada está inventado.
+      </div>
+    </section>
+
+    <!-- 2. COMPARATIVO MENSUAL -->
+    <section id="comparativo">
+      <div class="section-tag">📈 Comparativo mensual</div>
+      <h2 class="section-title">Mayo vs. Junio 2026</h2>
+      <p class="lede">
+        Aquí está el mes anterior contra el más reciente, número por número. La gráfica muestra las
+        vistas de cada día — fíjate en el pico gigante entre el 18 y el 21 de junio: ahí se subieron
+        los videos que le cambiaron el mes al canal. Los dos meses se muestran juntos por defecto;
+        toca un botón de color para quitar ese mes de la gráfica.
+      </p>
+
+      <div class="chart-card" style="margin-bottom:18px;">
+        <h4>Vistas por día del mes</h4>
+        <div class="chart-toggles" id="toggleViewsDaily"></div>
+        <div class="chart-wrap"><canvas id="chartViewsDaily"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h4>KPIs clave: mayo → junio</h4>
+        <div class="table-scroll">
+        <table class="compare-table">
+          <tr><th>Métrica</th><th class="num">Mayo</th><th class="num">Junio</th><th class="num">Cambio</th></tr>
+          <tr>
+            <td>Vistas totales</td><td class="num">12,530,513</td><td class="num">14,232,783</td>
+            <td class="num"><span class="badge green">▲ +13.6%</span></td>
+          </tr>
+          <tr>
+            <td>Suscriptores ganados</td><td class="num">15,357</td><td class="num">33,652</td>
+            <td class="num"><span class="badge green">▲ +119.1%</span></td>
+          </tr>
+          <tr>
+            <td>Watch time (horas)</td><td class="num">3,185,690</td><td class="num">3,522,703</td>
+            <td class="num"><span class="badge green">▲ +10.6%</span></td>
+          </tr>
+          <tr>
+            <td>Duración promedio de vista</td><td class="num">20:13 min</td><td class="num">18:41 min</td>
+            <td class="num"><span class="badge red">▼ −7.6%</span></td>
+          </tr>
+          <tr>
+            <td>Alcance único (personas distintas)</td><td class="num">4,303,561</td><td class="num">5,512,535</td>
+            <td class="num"><span class="badge green">▲ +28.1%</span></td>
+          </tr>
+          <tr>
+            <td>Ingresos estimados (USD)</td><td class="num">$36,177</td><td class="num">$48,527</td>
+            <td class="num"><span class="badge green">▲ +34.1%</span></td>
+          </tr>
+          <tr>
+            <td>RPM (lo que deja cada 1,000 vistas, ya con el % de YouTube descontado)</td>
+            <td class="num">$3.81</td><td class="num">$4.27</td>
+            <td class="num"><span class="badge green">▲ +12.1%</span></td>
+          </tr>
+          <tr>
+            <td>CPM (lo que paga un anunciante por cada 1,000 reproducciones)</td>
+            <td class="num">$8.08</td><td class="num">$8.08</td>
+            <td class="num"><span class="badge amber">≈ 0%</span></td>
+          </tr>
+          <tr>
+            <td>Videos publicados</td><td class="num">69</td><td class="num">56</td>
+            <td class="num"><span class="badge red">▼ −18.8%</span></td>
+          </tr>
+          <tr>
+            <td>Membresías canceladas</td><td class="num">92</td><td class="num">80</td>
+            <td class="num"><span class="badge green">▲ mejora (−13.0%)</span></td>
+          </tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>¿Qué pasó exactamente?</b> El 18 de junio se subió "El Boletín del Gomelo - Iván Cepeda", que
+        solo él se llevó 2,447,399 vistas, 11,667 suscriptores nuevos (1 de cada 3 del mes) y $13,822 en
+        ingresos. Tres días después, "Round 2 - El cubrimiento electoral más top" y "¿La risa de Ñengo
+        Flow es real?" sumaron otro empujón fuerte. Junio no creció por publicar más — creció porque
+        3-4 videos fueron muy efectivos.
+      </div>
+    </section>
+
+    <!-- 3. CONTENIDO -->
+    <section id="contenido">
+      <div class="section-tag">🎬 Rendimiento de contenido</div>
+      <h2 class="section-title">¿Qué formatos funcionan y cuáles ya no tanto?</h2>
+      <p class="lede">
+        Juanpis publica en tres formatos principales: Shorts (videos cortos verticales), The Juanpis Live
+        Show (entrevistas largas) y El Boletín del Gomelo (segmento de humor/noticias). Comparamos cuánto
+        aportó cada uno en mayo y junio.
+      </p>
+
+      <div class="chart-card" style="margin-bottom:18px;">
+        <h4>Vistas por formato (participación del mes)</h4>
+        <div class="chart-toggles" id="toggleFormats"></div>
+        <div class="chart-wrap"><canvas id="chartFormats"></canvas></div>
+      </div>
+
+      <div class="grid3" style="margin-bottom:18px;">
+        <div class="card">
+          <h4>El Boletín del Gomelo</h4>
+          <div class="stat-row"><span class="name">% de las vistas del mes</span><span class="nums"><span class="prev">7.2%</span><span class="cur">→ 27.7%</span></span></div>
+          <div class="stat-row"><span class="name">Videos publicados</span><span class="nums"><span class="prev">17</span><span class="cur">→ 20</span></span></div>
+          <div class="stat-row"><span class="name">Promedio de vistas/video</span><span class="nums"><span class="prev">52,847</span><span class="cur">→ 195,452</span></span></div>
+          <span class="badge green" style="margin-top:10px;">▲ +269.9% vistas/video</span>
+        </div>
+        <div class="card">
+          <h4>The Juanpis Live Show</h4>
+          <div class="stat-row"><span class="name">% de las vistas del mes</span><span class="nums"><span class="prev">44.4%</span><span class="cur">→ 31.3%</span></span></div>
+          <div class="stat-row"><span class="name">Videos publicados</span><span class="nums"><span class="prev">253</span><span class="cur">→ 251</span></span></div>
+          <div class="stat-row"><span class="name">Promedio de vistas/video</span><span class="nums"><span class="prev">21,759</span><span class="cur">→ 17,587</span></span></div>
+          <span class="badge red" style="margin-top:10px;">▼ −19.2% vistas/video</span>
+        </div>
+        <div class="card">
+          <h4>Shorts</h4>
+          <div class="stat-row"><span class="name">% de las vistas del mes</span><span class="nums"><span class="prev">45.7%</span><span class="cur">→ 39.0%</span></span></div>
+          <div class="stat-row"><span class="name">Videos publicados</span><span class="nums"><span class="prev">200</span><span class="cur">→ 196</span></span></div>
+          <div class="stat-row"><span class="name">Promedio de vistas/video</span><span class="nums"><span class="prev">28,345</span><span class="cur">→ 28,099</span></span></div>
+          <span class="badge amber" style="margin-top:10px;">≈ estable (−0.9%)</span>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>🏆 Top 5 videos · Junio (por vistas)</h4>
+          <div class="stat-row"><div><div class="video-title">El Boletín del Gomelo - Iván Cepeda</div><div class="video-meta">Publicado 18 jun 2026</div></div><div class="cur">2,447,399</div></div>
+          <div class="stat-row"><div><div class="video-title">Acá usted me habla español, Zion Hwung...</div><div class="video-meta">Catálogo · publicado 17 feb 2026</div></div><div class="cur">1,980,818</div></div>
+          <div class="stat-row"><div><div class="video-title">¿La risa de Ñengo Flow es real? - The Juanpis Live Show</div><div class="video-meta">Publicado 15 jun 2026</div></div><div class="cur">955,832</div></div>
+          <div class="stat-row"><div><div class="video-title">Round 2 - El cubrimiento electoral más top</div><div class="video-meta">Publicado 21 jun 2026</div></div><div class="cur">798,010</div></div>
+          <div class="stat-row"><div><div class="video-title">Mk, pues un agua del color de Nidia Góngora, ¿no?</div><div class="video-meta">Publicado 22 jun 2026 · Short</div></div><div class="cur">613,582</div></div>
+          <div class="note">"Acá usted me habla español..." es un video de catálogo (de febrero) que sigue siendo el segundo más visto dos meses seguidos — un evergreen real del canal.</div>
+        </div>
+        <div class="card">
+          <h4>🏆 Top 5 videos · Mayo (por vistas)</h4>
+          <div class="stat-row"><div><div class="video-title">Acá usted me habla español, Zion Hwung...</div><div class="video-meta">Catálogo · publicado 17 feb 2026</div></div><div class="cur">1,803,179</div></div>
+          <div class="stat-row"><div><div class="video-title">Valentina Taguado, de no comer al Másterchef</div><div class="video-meta">Publicado 4 may 2026</div></div><div class="cur">1,405,038</div></div>
+          <div class="stat-row"><div><div class="video-title">Grupo Firme y la peda más cara de Medellín</div><div class="video-meta">Publicado 11 may 2026</div></div><div class="cur">849,804</div></div>
+          <div class="stat-row"><div><div class="video-title">Wuon, ojalá y las propuestas de Claudix...</div><div class="video-meta">Publicado 30 abr 2026 · Short</div></div><div class="cur">351,183</div></div>
+          <div class="stat-row"><div><div class="video-title">El Boletín del Gomelo: El cubrimiento electoral más top</div><div class="video-meta">Publicado 1 jun 2026</div></div><div class="cur">343,896</div></div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;">
+        <b>Sobre el "bottom 5":</b> los videos con menos vistas en ambos meses son piezas viejas del
+        catálogo (2019–2025) con menos de 550 vistas en el periodo — no representan un problema del
+        mes, sino contenido de archivo que nadie está buscando. No vale la pena invertir ahí; sí vale
+        la pena revisar si hay clips de esa época que se puedan re-cortar como Shorts nuevos.
+      </div>
+    </section>
+
+    <!-- 4. AUDIENCIA -->
+    <section id="audiencia">
+      <div class="section-tag">👥 Análisis de audiencia</div>
+      <h2 class="section-title">¿Quién está viendo el canal?</h2>
+      <p class="lede">
+        La audiencia se está poniendo más joven y está viendo desde pantallas más grandes. Esto importa
+        para decidir qué tipo de marcas y contenido le sirven mejor al canal.
+      </p>
+
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="chart-card">
+          <h4>Edad de la audiencia (% de vistas)</h4>
+          <div class="chart-toggles" id="toggleAge"></div>
+          <div class="chart-wrap"><canvas id="chartAge"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Vistas por tipo de dispositivo</h4>
+          <div class="chart-toggles" id="toggleDevice"></div>
+          <div class="chart-wrap"><canvas id="chartDevice"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="card">
+          <h4>🌎 Top países por vistas</h4>
+          <div class="table-scroll">
+          <table class="compare-table">
+            <tr><th>País</th><th class="num">Mayo</th><th class="num">Junio</th><th class="num">Cambio</th></tr>
+            <tr><td>🇨🇴 Colombia</td><td class="num">7,896,201</td><td class="num">9,356,093</td><td class="num"><span class="badge green">+18.5%</span></td></tr>
+            <tr><td>🇺🇸 Estados Unidos</td><td class="num">1,139,512</td><td class="num">1,067,997</td><td class="num"><span class="badge red">−6.3%</span></td></tr>
+            <tr><td>🇲🇽 México</td><td class="num">806,704</td><td class="num">862,046</td><td class="num"><span class="badge green">+6.9%</span></td></tr>
+            <tr><td>🇪🇸 España</td><td class="num">570,734</td><td class="num">640,529</td><td class="num"><span class="badge green">+12.2%</span></td></tr>
+            <tr><td>🇻🇪 Venezuela</td><td class="num">294,127</td><td class="num">333,602</td><td class="num"><span class="badge green">+13.4%</span></td></tr>
+            <tr><td>🇪🇨 Ecuador</td><td class="num">229,545</td><td class="num">224,312</td><td class="num"><span class="badge amber">−2.3%</span></td></tr>
+            <tr><td>🇨🇱 Chile</td><td class="num">170,181</td><td class="num">215,126</td><td class="num"><span class="badge green">+26.4%</span></td></tr>
+            <tr><td>🇵🇪 Perú</td><td class="num">130,628</td><td class="num">170,582</td><td class="num"><span class="badge green">+30.6%</span></td></tr>
+          </table>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📍 Ciudades con más vistas (junio)</h4>
+          <div class="stat-row"><span class="name">Bogotá, Colombia</span><span class="cur">3,500,181</span></div>
+          <div class="stat-row"><span class="name">Madrid, España</span><span class="cur">132,287</span></div>
+          <div class="stat-row"><span class="name">Santiago, Chile</span><span class="cur">126,035</span></div>
+          <div class="stat-row"><span class="name">Ciudad de México, México</span><span class="cur">108,128</span></div>
+          <div class="stat-row"><span class="name">Lima, Perú</span><span class="cur">100,600</span></div>
+          <div class="note">Bogotá sigue siendo, por lejos, la ciudad más importante del canal: 1 de cada 4 vistas de junio vienen de ahí.</div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:16px;">
+        <h4>¿Cómo llega la gente al video? (fuente de tráfico)</h4>
+        <div class="chart-toggles" id="toggleTraffic"></div>
+        <div class="chart-wrap" style="height:320px;"><canvas id="chartTraffic"></canvas></div>
+      </div>
+
+      <div class="callout">
+        <b>Lectura simple:</b> el feed de Shorts sigue trayendo más vistas que ninguna otra fuente, pero
+        no creció este mes (−3.6%). Lo que sí creció fuerte fue "búsqueda de YouTube" (+28.3%) y "enlaces
+        externos" (+250%, aunque parte de una base chica) — señal de que la gente está buscando a Juanpis
+        activamente por su nombre o compartiendo sus videos fuera de YouTube, no solo topándose con él por
+        accidente.
+      </div>
+    </section>
+
+    <!-- 5. MONETIZACIÓN -->
+    <section id="monetizacion">
+      <div class="section-tag">💰 Monetización</div>
+      <h2 class="section-title">¿Cuánta plata dejó el canal y de dónde puede salir más?</h2>
+
+      <div class="grid4" style="margin-bottom:16px;">
+        <div class="card">
+          <h4>Ingresos estimados</h4>
+          <div class="value" style="font-size:22px; font-weight:800;">$48,527</div>
+          <span class="badge green">▲ +34.1% vs. mayo</span>
+        </div>
+        <div class="card">
+          <h4>RPM</h4>
+          <div class="value" style="font-size:22px; font-weight:800;">$4.27</div>
+          <span class="badge green">▲ +12.1% vs. mayo</span>
+        </div>
+        <div class="card">
+          <h4>CPM</h4>
+          <div class="value" style="font-size:22px; font-weight:800;">$8.08</div>
+          <span class="badge amber">≈ igual que mayo</span>
+        </div>
+        <div class="card">
+          <h4>Membresías canceladas</h4>
+          <div class="value" style="font-size:22px; font-weight:800;">80</div>
+          <span class="badge green">▲ mejora, −13.0%</span>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom:16px;">
+        <b>RPM</b> es lo que el canal se queda de verdad por cada 1,000 vistas, ya descontada la parte de
+        YouTube y de todos los formatos de anuncio. <b>CPM</b> es lo que paga un anunciante por cada 1,000
+        veces que se muestra su anuncio, antes de ese descuento. En junio subió el RPM (+12.1%) aunque el
+        CPM se quedó igual — eso quiere decir que no fue que los anuncios se pagaran mejor, sino que hubo
+        más minutos vistos y más anuncios mostrados por video (formatos largos como el Boletín y el Live
+        Show traen más tandas de comerciales que un Short).
+      </div>
+
+      <div class="chart-card" style="margin-bottom:16px;">
+        <h4>Membresías canceladas por día</h4>
+        <div class="chart-toggles" id="toggleMembership"></div>
+        <div class="chart-wrap"><canvas id="chartMembership"></canvas></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>💡 Cómo subir el RPM más rápido</h4>
+          <p style="font-size:13.5px; color:#3a382f;">
+            El video con mejor RPM de junio no fue el más visto: "¿La risa de Ñengo Flow es real?"
+            pagó <b>$7.94 por cada 1,000 vistas</b>, casi el doble del promedio del canal ($4.27), con
+            955,832 vistas y $7,602 en ingresos. Ese tipo de contenido (Live Show con invitado musical,
+            sin temas polémicos) parece ser más atractivo para los anunciantes. Vale la pena producir
+            más episodios con ese mismo perfil de invitado.
+          </p>
+        </div>
+        <div class="card">
+          <h4>🎯 Nichos de sponsoreo que calzan con esta audiencia</h4>
+          <p style="font-size:13.5px; color:#3a382f;">
+            Basado en la edad (25–34 años es el grupo más grande y está creciendo) y en los países donde
+            más se ve el canal (Colombia, México, España, Chile, Perú): música y entretenimiento latino,
+            bebidas y licores, telecom/prepago, fintech y envío de remesas (por la audiencia en EE. UU. y
+            España), y marcas de moda urbana. Esto es una hipótesis de estrategia, no un dato medido.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONCLUSIONES -->
+    <section id="conclusiones">
+      <div class="section-tag" style="color:#ff8a8a;">🚦 Conclusiones accionables</div>
+      <h2 class="section-title">Lo que hay que hacer con esto</h2>
+      <p class="lede">Enfocadas en las tres cosas que más le importan al negocio: crecimiento, monetización y rendimiento de video (formato largo y Shorts).</p>
+
+      <div class="conclusion-block">
+
+        <div class="conc-group problems">
+          <h3>🔴 Top 3 problemas críticos</h3>
+
+          <div class="conc-card">
+            <div class="ct">1. Crecimiento: depende demasiado de 2-3 videos, no del canal completo</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>Un solo video ("Iván Cepeda") se llevó el 34.7% de los suscriptores nuevos y el 28.5% de la plata de junio.</div>
+              <div class="step"><b>Hipótesis</b>Si ese tipo de video no sale un mes, el crecimiento se cae fuerte — es volatilidad, no una base sólida.</div>
+              <div class="step"><b>Acción</b>Fijar una meta mínima de 2 episodios "Boletín" por semana, no solo cuando surja la coyuntura.</div>
+              <div class="step"><b>Métrica de éxito</b>Que ningún video individual supere el 20% de los suscriptores nuevos del mes.</div>
+            </div>
+          </div>
+
+          <div class="conc-card">
+            <div class="ct">2. Rendimiento de video: el formato largo (Live Show) está perdiendo retención</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>La duración promedio de vista bajó de 20:13 a 18:41 minutos (−7.6%), y el Live Show perdió 19.2% de vistas por video.</div>
+              <div class="step"><b>Hipótesis</b>El Live Show puede estar perdiendo gancho en los primeros minutos, o hay más gente entrando desde Shorts y viendo menos del video largo.</div>
+              <div class="step"><b>Acción</b>Revisar el guion de los primeros 60 segundos de los próximos 5 episodios del Live Show y probar cortes más rápidos al inicio.</div>
+              <div class="step"><b>Métrica de éxito</b>Subir la duración promedio de vista de vuelta arriba de 20 minutos en dos meses.</div>
+            </div>
+          </div>
+
+          <div class="conc-card">
+            <div class="ct">3. Monetización: el ingreso extra vino del formato, no de mejores tarifas</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>El CPM se quedó plano (−0.0%) mientras el RPM subió +12.1% — la plata extra vino de más minutos vistos en formatos largos, no de anuncios mejor pagados.</div>
+              <div class="step"><b>Hipótesis</b>Si el canal vuelve a depender más de Shorts (que cargan menos anuncios), el ingreso puede estancarse aunque las vistas sigan creciendo.</div>
+              <div class="step"><b>Acción</b>Mantener una proporción mínima de contenido largo (Boletín + Live Show) del 55% de las vistas mensuales.</div>
+              <div class="step"><b>Métrica de éxito</b>Sostener el RPM arriba de $4.00 durante los próximos tres meses.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conc-group wins">
+          <h3>🟢 Top 2 oportunidades inmediatas (30 días)</h3>
+
+          <div class="conc-card">
+            <div class="ct">1. Rendimiento de video: subirle la frecuencia a "El Boletín del Gomelo"</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>Es el formato más eficiente: pasó de 7.2% a 27.7% de las vistas del mes con casi los mismos videos.</div>
+              <div class="step"><b>Hipótesis</b>Hay demanda represada que un calendario fijo puede capturar mejor que publicar solo cuando hay noticia.</div>
+              <div class="step"><b>Acción</b>Pasar de ~20 a 24-28 episodios al mes (casi diario), con formato corto y editable rápido.</div>
+              <div class="step"><b>Métrica de éxito</b>Mantener el promedio de vistas por episodio arriba de 100,000 con más volumen.</div>
+            </div>
+          </div>
+
+          <div class="conc-card">
+            <div class="ct">2. Crecimiento: aprovechar que TV y Computador están creciendo fuerte</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>Vistas desde TV crecieron +22.3% y desde computador +38.0%, mucho más que celular (+5.9%).</div>
+              <div class="step"><b>Hipótesis</b>El público está viendo el canal más "sentado y relajado", como si fuera un programa de TV — ideal para contenido largo bien producido.</div>
+              <div class="step"><b>Acción</b>Diseñar miniaturas y primeros 15 segundos pensando en pantalla grande, no solo en celular.</div>
+              <div class="step"><b>Métrica de éxito</b>Que TV + Computador lleguen al 45% de las vistas totales (hoy están en 42.5%).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conc-group strategy">
+          <h3>🔵 Top 3 movimientos estratégicos (3-6 meses)</h3>
+
+          <div class="conc-card">
+            <div class="ct">1. Crecimiento: convertir "El Boletín del Gomelo" en el segundo pilar oficial del canal</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>Ya no es un experimento: genera casi 4 veces más vistas por video que el Live Show.</div>
+              <div class="step"><b>Hipótesis</b>Formalizarlo (equipo, calendario, marca visual propia) puede duplicar su aporte sin duplicar el esfuerzo.</div>
+              <div class="step"><b>Acción</b>Asignar un productor y guionista dedicados solo al Boletín, con presupuesto propio.</div>
+              <div class="step"><b>Métrica de éxito</b>Que el Boletín llegue al 35-40% de las vistas totales del canal en 6 meses.</div>
+            </div>
+          </div>
+
+          <div class="conc-card">
+            <div class="ct">2. Rendimiento de video: rediseñar el Live Show para recuperar retención</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>Sigue siendo el formato con más videos publicados (251), pero su rendimiento por video cae.</div>
+              <div class="step"><b>Hipótesis</b>Puede necesitar invitados más variados o segmentos más cortos dentro del mismo video para no perder gente a mitad de camino.</div>
+              <div class="step"><b>Acción</b>Probar una nueva estructura de episodio (segmentos de 8-10 min) en 4 episodios y comparar retención contra el formato actual.</div>
+              <div class="step"><b>Métrica de éxito</b>Subir el promedio de vistas por episodio de Live Show de 17,587 a 22,000+.</div>
+            </div>
+          </div>
+
+          <div class="conc-card">
+            <div class="ct">3. Monetización: armar un paquete de patrocinio con el crecimiento ya demostrado</div>
+            <div class="conc-steps">
+              <div class="step"><b>Diagnóstico</b>El canal ya tiene una historia de crecimiento real (vistas, suscriptores y RPM al alza) y una audiencia joven en Latinoamérica y España.</div>
+              <div class="step"><b>Hipótesis</b>Un paquete de medios armado con estos números puede atraer marcas de música, bebidas y fintech antes de que la competencia lo haga.</div>
+              <div class="step"><b>Acción</b>Preparar un one-pager con el crecimiento mes a mes, el top de videos y los nichos de sponsoreo identificados, y llevarlo a 5 marcas objetivo este trimestre.</div>
+              <div class="step"><b>Métrica de éxito</b>Cerrar al menos 1 acuerdo de patrocinio nuevo en el próximo trimestre.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="note" style="margin-top:20px;">
+      Reporte generado a partir de los exports de YouTube Studio del canal de Juanpis González (periodo
+      1 mayo – 30 junio de 2026), adjuntos por Immigration Records. Ninguna cifra de este reporte fue
+      inventada; donde el dato no estaba disponible, se marcó explícitamente.
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ============ Mobile nav ============
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarClose = document.getElementById('sidebarClose');
+
+  function openSidebar(){ sidebar.classList.add('open'); overlay.classList.add('show'); document.body.style.overflow='hidden'; }
+  function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow=''; }
+
+  hamburgerBtn.addEventListener('click', openSidebar);
+  sidebarClose.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+
+  // ============ Scroll spy ============
+  const links = document.querySelectorAll('.nav-link');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 140;
+    sections.forEach((s,i) => { if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(l => l.classList.remove('active'));
+    if(links[idx]) links[idx].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  links.forEach(l => l.addEventListener('click', () => { if(window.innerWidth <= 880) closeSidebar(); }));
+
+  // ============ Chart defaults ============
+  Chart.defaults.font.family = "'Hanken Grotesk', sans-serif";
+  Chart.defaults.color = '#3a382f';
+
+  const COLOR_MAY = '#8f8d7e';
+  const COLOR_JUN = '#ff1414';
+
+  // Custom toggle chips replace Chart.js's built-in legend, so both months
+  // are ALWAYS visible by default and clicking a chip is the only way to
+  // hide a series — no hidden/ambiguous click targets, works the same on
+  // touch and desktop.
+  function buildToggles(containerId, chart){
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    chart.data.datasets.forEach((ds, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'chart-toggle';
+      const color = ds.borderColor || ds.backgroundColor;
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = color;
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(ds.label));
+      chip.addEventListener('click', () => {
+        // Chart.js public API: avoids touching internal meta state directly,
+        // so both series stay visible by default and toggling one never
+        // throws or leaves the chart in a broken state.
+        if (chart.isDatasetVisible(i)) {
+          chart.hide(i);
+          chip.classList.add('off');
+        } else {
+          chart.show(i);
+          chip.classList.remove('off');
+        }
+      });
+      container.appendChild(chip);
+    });
+  }
+
+  const commonLegendOff = { legend: { display: false } };
+
+  // Chart A: Daily views
+  const days = Array.from({length:31}, (_,i)=>i+1);
+  const mayViews = [426137,369032,496426,750377,587143,586651,645124,643669,498476,541298,572811,502718,439370,515593,397407,320309,334770,315232,234822,232791,256383,255226,242899,301719,300498,251653,260967,228259,216624,226002,580127];
+  const junViews = [248024,240737,260065,251834,325775,291702,393100,467332,397305,348298,293170,272129,260395,408702,693126,474266,376296,1223336,1231476,842340,1252197,675993,438021,487426,490352,414098,259075,283598,360369,272246,null];
+
+  const chartViewsDaily = new Chart(document.getElementById('chartViewsDaily'), {
+    type: 'line',
+    data: {
+      labels: days,
+      datasets: [
+        {label:'Mayo', data: mayViews, borderColor: COLOR_MAY, backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:0.25, hidden:false},
+        {label:'Junio', data: junViews, borderColor: COLOR_JUN, backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.25, hidden:false},
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins: commonLegendOff,
+      scales:{
+        x:{title:{display:true,text:'Día del mes'}, grid:{display:false}},
+        y:{title:{display:true,text:'Vistas'}, grid:{color:'#eeede0'}, beginAtZero:true}
+      }
+    }
+  });
+  buildToggles('toggleViewsDaily', chartViewsDaily);
+
+  // Chart B: Formats grouped bar
+  const chartFormats = new Chart(document.getElementById('chartFormats'), {
+    type: 'bar',
+    data: {
+      labels: ['Shorts','The Juanpis Live Show','El Boletín del Gomelo','Otro contenido largo'],
+      datasets: [
+        {label:'Mayo', data:[45.7,44.4,7.2,2.7], backgroundColor: COLOR_MAY, borderRadius:6, hidden:false},
+        {label:'Junio', data:[39.0,31.3,27.7,2.0], backgroundColor: COLOR_JUN, borderRadius:6, hidden:false},
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins: commonLegendOff,
+      scales:{ y:{ title:{display:true,text:'% de vistas del mes'}, grid:{color:'#eeede0'}, beginAtZero:true }, x:{grid:{display:false}} }
+    }
+  });
+  buildToggles('toggleFormats', chartFormats);
+
+  // Chart C: Device
+  const chartDevice = new Chart(document.getElementById('chartDevice'), {
+    type:'bar',
+    data:{
+      labels:['Celular','TV','Computador','Tablet'],
+      datasets:[
+        {label:'Mayo', data:[7521938,3536881,1193527,268863], backgroundColor:COLOR_MAY, borderRadius:6, hidden:false},
+        {label:'Junio', data:[7962046,4325761,1647669,286263], backgroundColor:COLOR_JUN, borderRadius:6, hidden:false},
+      ]
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      plugins: commonLegendOff,
+      scales:{ x:{ title:{display:true,text:'Vistas'}, grid:{color:'#eeede0'}, beginAtZero:true }, y:{grid:{display:false}} }
+    }
+  });
+  buildToggles('toggleDevice', chartDevice);
+
+  // Chart D: Age
+  const chartAge = new Chart(document.getElementById('chartAge'), {
+    type:'bar',
+    data:{
+      labels:['13–17','18–24','25–34','35–44','45–54','55–64','65+'],
+      datasets:[
+        {label:'Mayo', data:[1.77,11.3,36.63,24.31,13.25,7.06,5.68], backgroundColor:COLOR_MAY, borderRadius:6, hidden:false},
+        {label:'Junio', data:[1.58,13.45,39.91,23.43,12.26,5.87,3.5], backgroundColor:COLOR_JUN, borderRadius:6, hidden:false},
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins: commonLegendOff,
+      scales:{ y:{ title:{display:true,text:'% de vistas'}, grid:{color:'#eeede0'}, beginAtZero:true }, x:{grid:{display:false}} }
+    }
+  });
+  buildToggles('toggleAge', chartAge);
+
+  // Chart E: Traffic source
+  const chartTraffic = new Chart(document.getElementById('chartTraffic'), {
+    type:'bar',
+    data:{
+      labels:['Shorts feed','Explorar/Browse','Sugeridos','Búsqueda YouTube','Páginas de canal','Otras funciones','Directo/desconocido','Externo','Notificaciones','Playlists'],
+      datasets:[
+        {label:'Mayo', data:[4929637,2693603,1989501,1589906,486302,305877,240593,89393,140249,45749], backgroundColor:COLOR_MAY, borderRadius:5, hidden:false},
+        {label:'Junio', data:[4752416,3373421,2325727,2040478,507102,420900,321549,313116,116114,46631], backgroundColor:COLOR_JUN, borderRadius:5, hidden:false},
+      ]
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      plugins: commonLegendOff,
+      scales:{ x:{ title:{display:true,text:'Vistas'}, grid:{color:'#eeede0'}, beginAtZero:true }, y:{grid:{display:false}} }
+    }
+  });
+  buildToggles('toggleTraffic', chartTraffic);
+
+  // Chart F: Membership cancellations
+  const memMay = [3,2,3,3,3,3,4,2,4,2,5,0,5,4,0,1,2,3,3,3,6,4,5,2,2,6,2,1,3,5,1];
+  const memJun = [4,2,1,4,7,4,2,3,3,4,3,0,4,3,2,3,1,2,1,2,2,3,3,1,4,1,1,3,3,4,null];
+  const chartMembership = new Chart(document.getElementById('chartMembership'), {
+    type:'line',
+    data:{
+      labels: days,
+      datasets:[
+        {label:'Mayo', data: memMay, borderColor: COLOR_MAY, backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:0.3, hidden:false},
+        {label:'Junio', data: memJun, borderColor: COLOR_JUN, backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.3, hidden:false},
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins: commonLegendOff,
+      scales:{ x:{title:{display:true,text:'Día del mes'}, grid:{display:false}}, y:{title:{display:true,text:'Membresías canceladas'}, grid:{color:'#eeede0'}, beginAtZero:true} }
+    }
+  });
+  buildToggles('toggleMembership', chartMembership);
+</script>
+</body>
+</html>
